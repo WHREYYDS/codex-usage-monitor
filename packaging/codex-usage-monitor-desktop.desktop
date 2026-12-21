@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Codex Usage Monitor
+Name[zh_CN]=Codex 用量统计
+Comment=View your local Codex usage ledger
+Comment[zh_CN]=查看本机 Codex 用量账本
+Exec=/usr/bin/codex-usage-monitor-desktop
+TryExec=/usr/bin/codex-usage-monitor-desktop
+Icon=codex-usage-monitor-desktop
+Terminal=false
+Categories=Utility;
+Keywords=Codex;Usage;Tokens;Quota;
+StartupNotify=false

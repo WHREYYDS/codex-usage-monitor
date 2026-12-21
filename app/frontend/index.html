@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' qrc:; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Codex 用量监控</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="qrc:///qtwebchannel/qwebchannel.js" defer></script>
+  <script src="dashboard-base.js" defer></script>
+  <script src="dashboard-controls.js" defer></script>
+  <script src="dashboard-bridge.js" defer></script>
+  <script src="dashboard-filters.js" defer></script>
+  <script src="dashboard.js" defer></script>
+  <script src="dashboard-speed.js" defer></script>
+  <script src="dashboard-account.js" defer></script>
+  <script src="dashboard-resources.js" defer></script>
+  <script src="dashboard-app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <nav id="tabs" aria-label="统计视图">
+      <span class="mark" aria-hidden="true">▥</span>
+      <button data-tab="usage" aria-pressed="true">用量统计</button>
+      <button data-tab="account" aria-pressed="false">日志额度</button>
+    </nav>
+    <div class="header-tools">
+      <small id="updated"></small><span id="health" class="badge" role="status" hidden></span>
+      <button id="refresh">刷新</button>
+      <button id="settings" title="设置与诊断" aria-label="设置与诊断" data-tab="settings">⚙</button>
+    </div>
+  </header>
+  <main>
+    <div id="toolbar" class="inline" hidden>
+      <button id="back" hidden></button>
+      <button id="filter-toggle" aria-expanded="false" aria-controls="filters">筛选</button>
+      <span id="scope" class="meta"></span>
+    </div>
+    <section id="agent-activity" hidden class="agent-activity" aria-label="本机 Codex Agent 活动">
+      <div class="agent-activity-line"><span class="badge">本机 Codex</span><strong id="agent-activity-count" role="status" aria-live="polite">正在读取 Agent 计数…</strong></div>
+      <small>全局计数不受筛选影响，含等待工具或其他 Agent 的任务。</small>
+      <details id="agent-history" class="agent-history" hidden>
+        <summary id="agent-history-summary">历史未闭合</summary>
+        <small id="agent-history-note"></small>
+        <ul id="agent-history-items"></ul>
+      </details>
+    </section>
+    <form id="filters" hidden class="filters" novalidate>
+      <label>时段<select hidden name="period"><option value="today">今日</option><option value="week">本周</option><option value="month">本月</option><option value="all">全部历史</option><option value="custom">自定义</option></select></label>
+      <label>项目<select hidden name="project_id" disabled><option value="">全部项目</option></select></label>
+      <div class="filter-field">
+        <label id="usage-chat-label" for="usage-chat-trigger">聊天</label>
+        <select hidden name="thread_id" aria-hidden="true" tabindex="-1" disabled><option value="">正在读取聊天…</option></select>
+        <div id="usage-chat-picker" class="chat-picker">
+          <button id="usage-chat-trigger" class="chat-trigger" type="button" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="usage-chat-list" disabled><span>正在读取聊天…</span><span aria-hidden="true">⌄</span></button>
+          <div class="chat-popup" hidden>
+            <input class="chat-search" type="search" aria-label="搜索聊天名称或 ID" aria-controls="usage-chat-list" autocomplete="off" placeholder="搜索聊天名称或 ID">
+            <div id="usage-chat-list" class="chat-options" role="listbox" aria-labelledby="usage-chat-label"></div>
+            <small class="chat-count" role="status"></small>
+          </div>
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" name="include_children" checked>含子 Agent</label>
+      <label><span id="ledger-model-label">模型</span><select hidden name="model"><option value="">全部模型</option></select></label>
+      <label id="tier-filter" hidden>记录档位<select hidden name="tier" disabled><option value="">全部档位</option></select></label>
+      <div class="range-controls">
+        <label class="check"><input name="minute_precision" type="checkbox">精确到分钟</label>
+        <label>起始（北京时间）<input name="from" type="text" data-calendar="date" autocomplete="off"></label>
+        <label>结束（不含）<input name="to" type="text" data-calendar="date" autocomplete="off"></label>
+      </div>
+      <button class="primary" type="submit" disabled>应用筛选</button>
+    </form>
+    <form id="speed-filters" class="filters" novalidate hidden>
+      <div class="filter-field">
+        <label id="speed-chat-scope" for="speed-chat-trigger">聊天</label>
+        <select hidden name="thread_id" aria-hidden="true" tabindex="-1" disabled><option value="">正在读取聊天…</option></select>
+        <div id="speed-chat-picker" class="chat-picker">
+          <button id="speed-chat-trigger" class="chat-trigger" type="button" role="combobox" aria-expanded="false" aria-haspopup="listbox" aria-controls="speed-chat-list" disabled><span>正在读取聊天…</span><span aria-hidden="true">⌄</span></button>
+          <div class="chat-popup" hidden>
+            <input class="chat-search" type="search" aria-label="搜索测速聊天名称或 ID" aria-controls="speed-chat-list" autocomplete="off" placeholder="搜索聊天名称或 ID">
+            <div id="speed-chat-list" class="chat-options" role="listbox" aria-labelledby="speed-chat-scope"></div>
+            <small class="chat-count" role="status"></small>
+          </div>
+        </div>
+      </div>
+      <label>模型<select hidden name="model"><option value="">全部模型</option></select></label>
+      <div class="range-controls">
+        <label class="check"><input name="minute_precision" type="checkbox">精确到分钟</label>
+        <label>起始（北京时间）<input name="from" type="text" data-calendar="date" autocomplete="off"></label>
+        <label>结束（不含）<input name="to" type="text" data-calendar="date" autocomplete="off"></label>
+      </div>
+      <button class="primary" type="submit" disabled>应用筛选</button>
+    </form>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section id="results" aria-label="统计结果"></section>
+    <footer>本机已观测记录 · 北京时间 · 跨主机与云端覆盖未核实</footer>
+  </main>
+</body>
+</html>

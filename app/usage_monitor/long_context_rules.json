@@ -1,0 +1,60 @@
+{
+  "threshold_input_tokens": 272000,
+  "rules": [
+    {
+      "id": "codex-5.4-launch",
+      "surface": "codex",
+      "funding": ["included"],
+      "models": ["gpt-5.4"],
+      "from": "2026-03-06T00:00:00Z",
+      "until": "2026-08-31T00:00:00Z",
+      "basis": "launch_policy",
+      "input": 2, "cached_input": 2, "output": 2,
+      "source": "https://openai.com/index/introducing-gpt-5-4/",
+      "note": "发布日为 3 月 5 日，按次日 UTC 起保守匹配；8 月 31 日从 ChatGPT 登录的 Codex 退役。"
+    },
+    {
+      "id": "codex-6.1-sol-included",
+      "surface": "codex",
+      "funding": ["included"],
+      "models": ["gpt-6.1-sol"],
+      "from": "2026-10-11T23:48:11.261Z",
+      "basis": "announced_change",
+      "input": 1, "cached_input": 1, "output": 1,
+      "source": "https://x.com/thsottiaux/status/2109430894604026039"
+    },
+    {
+      "id": "codex-chatgpt-confirmed",
+      "surface": "codex",
+      "funding": ["included", "credits", "chatgpt"],
+      "models": ["*"],
+      "from": "2026-10-23T14:28:28.382Z",
+      "basis": "confirmed_by",
+      "input": 1, "cached_input": 1, "output": 1,
+      "source": "https://community.openai.com/t/why-does-codex-report-a-258-400-token-context-window-for-gpt-5-6-sol/1394346/6",
+      "note": "官方客服确认时已适用，首次生效时刻未公开。范围为使用 ChatGPT 账户登录 Codex。"
+    },
+    {
+      "id": "openai-api-20261109",
+      "surface": "api",
+      "funding": ["api"],
+      "models": ["gpt-6-astra", "gpt-6.1-sol", "gpt-6.1-terra"],
+      "from": "2026-11-09T00:00:00Z",
+      "basis": "archived_rate_card",
+      "input": 2, "cached_input": 2, "cache_write": 2, "output": 1.5,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "note": "项目当日保存的官方 API 价格规则。"
+    },
+    {
+      "id": "openai-api-6.2-launch",
+      "surface": "api",
+      "funding": ["api"],
+      "models": ["gpt-6.2-astra", "gpt-6.2-sol"],
+      "from": "2026-11-17T00:00:00-08:00",
+      "basis": "archived_rate_card",
+      "input": 2, "cached_input": 2, "cache_write": 2, "output": 1.5,
+      "source": "https://developers.openai.com/api/docs/pricing",
+      "note": "项目此前保存的模型发布日规则，按太平洋时区的日期匹配。"
+    }
+  ]
+}
